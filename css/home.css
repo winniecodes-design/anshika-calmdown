@@ -1,0 +1,225 @@
+/**
+ * ====================================================================
+ * FOR WHEN IT HURTS — HOME WELCOME SCREEN
+ * ====================================================================
+ */
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 180px);
+  padding: 10px 0 20px;
+  text-align: center;
+}
+
+/* Home Welcome Hero Card */
+.home-hero-card {
+  background: var(--surface-glass-card);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 36px 26px 30px;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  animation: heroEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle glowing accent gradient inside card */
+.home-hero-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 120px;
+  background: radial-gradient(ellipse at center, rgba(247, 214, 208, 0.45) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Character Greeting Teaser on Home */
+.home-character-teaser {
+  margin: 0 auto 20px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.home-character-teaser:hover {
+  transform: scale(1.05);
+}
+
+.teaser-avatar-wrap {
+  width: 90px;
+  height: 90px;
+  background: #FFFDF9;
+  border: 2px solid var(--accent-blush);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md), var(--glow-warm);
+  overflow: hidden;
+  position: relative;
+}
+
+.teaser-badge {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--primary-rose);
+  background: var(--accent-blush-light);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-blush);
+}
+
+/* Welcome Typography */
+.home-welcome-title {
+  font-family: var(--font-serif);
+  font-size: 1.62rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-plum-dark);
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+  padding: 0 4px;
+}
+
+.home-welcome-sub {
+  font-size: 0.98rem;
+  color: var(--text-plum-muted);
+  line-height: 1.55;
+  max-width: 440px;
+  margin: 0 auto 30px;
+}
+
+/* Primary Action Buttons (Large, Inviting) */
+.home-nav-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.home-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+  border: 1.5px solid rgba(247, 214, 208, 0.6);
+  color: var(--text-plum-dark);
+  font-family: var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-smooth);
+}
+
+.home-action-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-rose);
+  box-shadow: var(--shadow-md), 0 0 16px rgba(247, 214, 208, 0.3);
+  background: var(--surface-glass-solid);
+}
+
+.home-action-btn:active {
+  transform: scale(0.98);
+}
+
+.btn-content-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+.action-btn-icon {
+  font-size: 1.85rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(184, 107, 119, 0.15));
+}
+
+.action-btn-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-plum-dark);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.action-btn-desc {
+  font-size: 0.82rem;
+  color: var(--text-plum-muted);
+  display: block;
+}
+
+.action-btn-arrow {
+  font-size: 1.2rem;
+  color: var(--primary-rose);
+  transition: transform var(--transition-fast);
+}
+
+.home-action-btn:hover .action-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Specific Accent Borders for Action Buttons */
+.action-btn-comfort {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF8F6 100%);
+}
+
+.action-btn-distract {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FBF7FF 100%);
+}
+
+.action-btn-here {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF9F5 100%);
+}
+
+/* Home Footer note */
+.home-footer-note {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.wellbeing-pill-btn {
+  background: transparent;
+  border: none;
+  font-size: 0.82rem;
+  color: var(--text-plum-subtle);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+
+.wellbeing-pill-btn:hover {
+  color: var(--primary-rose);
+}

@@ -1,0 +1,358 @@
+/**
+ * ====================================================================
+ * FOR WHEN IT HURTS — DISTRACTIONS SECTION STYLES
+ * ====================================================================
+ */
+
+/* Sub-Navigation for Distractions */
+.distractions-subnav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.distractions-subnav::-webkit-scrollbar {
+  display: none;
+}
+
+.distraction-nav-btn {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-plum-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.distraction-nav-btn:hover {
+  background: #FFFFFF;
+  color: var(--primary-rose);
+  transform: translateY(-1px);
+}
+
+.distraction-nav-btn.active {
+  background: var(--primary-rose);
+  color: #FFFFFF;
+  border-color: var(--primary-rose);
+  box-shadow: 0 4px 12px rgba(184, 107, 119, 0.25);
+}
+
+/* Sub-Views Visibility */
+.distraction-subview {
+  display: none;
+  animation: fadeInDistraction 0.4s ease;
+}
+
+.distraction-subview.active {
+  display: block;
+}
+
+@keyframes fadeInDistraction {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 1. THE DANDELION --- */
+.dandelion-card {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 30%, #FFFDF9 0%, #F5ECE1 100%);
+}
+
+.dandelion-header {
+  padding: 24px 20px 10px;
+  text-align: center;
+}
+
+.dandelion-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--text-plum-dark);
+  margin-bottom: 4px;
+}
+
+.dandelion-hint {
+  font-size: 0.9rem;
+  color: var(--text-plum-muted);
+}
+
+.dandelion-canvas-wrap {
+  width: 100%;
+  height: 420px;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+}
+
+#dandelion-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dandelion-controls {
+  padding: 16px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: var(--backdrop-blur);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dandelion-btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mic-status-text {
+  font-size: 0.8rem;
+  color: var(--text-plum-subtle);
+  text-align: center;
+}
+
+/* --- 2. THE TINY GARDEN --- */
+.garden-card {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: var(--radius-lg);
+}
+
+.garden-header {
+  padding: 22px 20px 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.garden-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--text-plum-dark);
+}
+
+.garden-sub {
+  font-size: 0.88rem;
+  color: var(--text-plum-muted);
+}
+
+.garden-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  background: linear-gradient(180deg, #EAE4F5 0%, #F5EAE8 40%, #E2EDDC 65%, #C9DFC0 100%);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Gentle meadow hills */
+.garden-hills-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  background: radial-gradient(ellipse at 30% 100%, #BBD9AE 0%, #AECFA0 100%);
+  border-radius: 50% 50% 0 0 / 25px 25px 0 0;
+  pointer-events: none;
+}
+
+.garden-soil-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* Garden Flower Items */
+.garden-flower-item {
+  position: absolute;
+  transform-origin: 50% 90%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.garden-flower-item.growing {
+  animation: sproutGrow 0.7s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+@keyframes sproutGrow {
+  0% { transform: scale(0) translateY(30px); opacity: 0; }
+  60% { transform: scale(1.15) translateY(-4px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.flower-sway {
+  animation: flowerBreeze 3.5s ease-in-out infinite alternate;
+  transform-origin: 50% 90%;
+}
+
+@keyframes flowerBreeze {
+  0% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(2.5deg); }
+}
+
+.garden-sparkle {
+  position: absolute;
+  font-size: 1rem;
+  pointer-events: none;
+  animation: gardenSparkleAnim 1.2s ease-out forwards;
+}
+
+@keyframes gardenSparkleAnim {
+  0% { opacity: 1; transform: scale(0.5) translateY(0); }
+  100% { opacity: 0; transform: scale(1.2) translateY(-25px); }
+}
+
+/* Fireflies */
+.garden-firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #FFF2A3;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #FFEB75;
+  pointer-events: none;
+  animation: fireflyFloat 5s ease-in-out infinite alternate;
+}
+
+@keyframes fireflyFloat {
+  0% { transform: translate(0, 0); opacity: 0.2; }
+  50% { transform: translate(25px, -18px); opacity: 0.9; }
+  100% { transform: translate(-15px, -30px); opacity: 0.3; }
+}
+
+/* Animated Butterfly */
+.garden-butterfly {
+  position: absolute;
+  top: 30%;
+  left: 20%;
+  width: 22px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: butterflyFlight 14s ease-in-out infinite;
+}
+
+.butterfly-wing {
+  width: 9px;
+  height: 13px;
+  background: #FFD4E2;
+  border-radius: 50% 50% 20% 50%;
+  animation: wingFlap 0.22s ease-in-out infinite alternate;
+}
+
+.wing-right {
+  border-radius: 50% 50% 50% 20%;
+  transform-origin: left center;
+}
+
+.wing-left {
+  transform-origin: right center;
+}
+
+.butterfly-body {
+  width: 3px;
+  height: 10px;
+  background: #8E6070;
+  border-radius: 2px;
+}
+
+@keyframes wingFlap {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0.2); }
+}
+
+@keyframes butterflyFlight {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(120px, -40px); }
+  50% { transform: translate(220px, 60px); }
+  75% { transform: translate(90px, 90px); }
+  100% { transform: translate(0, 0); }
+}
+
+.garden-controls {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.7);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.garden-note {
+  font-size: 0.82rem;
+  color: var(--text-plum-muted);
+}
+
+/* --- 3. FLOATING HEARTS --- */
+.floating-hearts-card {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 50%, #FFFDF9 0%, #F6ECE9 100%);
+}
+
+.hearts-header {
+  padding: 22px 20px 10px;
+  text-align: center;
+}
+
+.hearts-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--text-plum-dark);
+}
+
+.hearts-sub {
+  font-size: 0.88rem;
+  color: var(--text-plum-muted);
+}
+
+.floating-hearts-wrap {
+  width: 100%;
+  height: 420px;
+  position: relative;
+  cursor: pointer;
+  touch-action: none;
+}
+
+#hearts-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hearts-controls {
+  padding: 14px 20px;
+  display: flex;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.7);
+  border-top: 1px solid var(--border-subtle);
+}

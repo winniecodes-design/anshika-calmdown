@@ -1,0 +1,65 @@
+/**
+ * ====================================================================
+ * FOR WHEN IT HURTS — DESIGN TOKENS & SYSTEM
+ * ====================================================================
+ */
+
+:root {
+  /* --- Coordinated Palette --- */
+  --bg-cream: #FAF5EE;
+  --bg-ivory: #FDFBF7;
+  --bg-parchment: #F6EFE6;
+  
+  --accent-blush: #F7D6D0;
+  --accent-blush-light: #FCEEEC;
+  --accent-blush-soft: #FAD4D8;
+  
+  --primary-rose: #B86B77;
+  --primary-rose-hover: #A35864;
+  --primary-rose-light: #F0D5D8;
+  
+  --lilac-muted: #D6C7E8;
+  --lilac-gradient: #E8E0F0;
+  --lilac-whisper: #F4EFF9;
+  
+  --text-plum-dark: #3D242B;
+  --text-plum-muted: #6B4F56;
+  --text-plum-subtle: #8E737B;
+  
+  --highlight-peach: #FFE5D4;
+  --highlight-peach-soft: #FFF2EB;
+  
+  --border-light: rgba(255, 255, 255, 0.85);
+  --border-subtle: rgba(184, 107, 119, 0.15);
+  
+  /* --- Glassmorphism Surfaces --- */
+  --surface-glass: rgba(255, 255, 255, 0.76);
+  --surface-glass-card: rgba(255, 255, 255, 0.82);
+  --surface-glass-solid: #FFFFFF;
+  --backdrop-blur: blur(16px);
+  
+  /* --- Shadows & Glows --- */
+  --shadow-sm: 0 4px 12px rgba(184, 107, 119, 0.06);
+  --shadow-md: 0 10px 28px rgba(184, 107, 119, 0.09);
+  --shadow-lg: 0 18px 45px rgba(184, 107, 119, 0.12);
+  --glow-warm: 0 0 25px rgba(247, 214, 208, 0.6);
+  --glow-white: 0 0 15px rgba(255, 255, 255, 0.8);
+  
+  /* --- Radii --- */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  
+  /* --- Typography --- */
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* --- Transitions --- */
+  --transition-fast: 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-gentle: 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* --- Safe Areas --- */
+  --safe-bottom: env(safe-area-inset-bottom, 16px);
+}

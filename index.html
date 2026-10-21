@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>For Anshika, When It Hurts — From Win with Love</title>
+  <meta name="description" content="A personal sanctuary built with all my love for Anshika — gentle comfort, sweet distractions, and warm hugs from Win.">
+  <meta name="theme-color" content="#FAF5EE">
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/comfort.css">
+  <link rel="stylesheet" href="css/distractions.css">
+  <link rel="stylesheet" href="css/im-here.css">
+</head>
+<body>
+
+  <!-- Fullscreen Living Ambient Background Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-container">
+
+    <!-- Top Sticky Header -->
+    <header class="app-header">
+      <div class="brand-wrap" data-nav-target="home" role="button" tabindex="0" aria-label="Go to Home screen">
+        <span class="brand-icon">🌸</span>
+        <h1 class="brand-title">For When It Hurts</h1>
+      </div>
+
+      <div class="header-actions">
+        <!-- Ambient sound toggle (never autoplays) -->
+        <button class="header-btn" id="btn-sound-toggle" title="Toggle gentle ambient sounds" aria-label="Toggle ambient sound">
+          <span id="sound-toggle-icon">🔇</span>
+        </button>
+
+        <!-- Reduced Motion Toggle -->
+        <button class="header-btn" id="btn-reduced-motion-toggle" title="Toggle reduced animation" aria-label="Toggle reduced animation">
+          🍃
+        </button>
+
+        <!-- Personalization Modal Toggle -->
+        <button class="header-btn" id="btn-open-personalize" title="Personalize messages & names" aria-label="Personalize content">
+          ✏️
+        </button>
+
+        <!-- Health & Wellbeing Disclaimer -->
+        <button class="header-btn" id="btn-open-wellbeing" title="Gentle wellbeing note" aria-label="Supportive wellbeing note">
+          🤍
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- ========================================== -->
+      <!-- 1. HOME SCREEN VIEW                        -->
+      <!-- ========================================== -->
+      <section class="tab-view active" id="tab-home" aria-label="Home Welcome Screen">
+        <div class="home-container">
+          <div class="home-hero-card">
+            
+            <!-- Character greeting teaser -->
+            <div class="home-character-teaser" data-nav-target="comfort" role="button" tabindex="0" aria-label="Win is waiting for you">
+              <div class="teaser-avatar-wrap">
+                <svg viewBox="0 0 100 100" width="70" height="70">
+                  <ellipse cx="50" cy="58" rx="34" ry="30" fill="#FFFDF9" stroke="#DFCFBF" stroke-width="2"/>
+                  <ellipse cx="30" cy="28" rx="12" ry="14" fill="#FFFDF9" stroke="#DFCFBF" stroke-width="2"/>
+                  <ellipse cx="30" cy="29" rx="7" ry="9" fill="#FFCCD2"/>
+                  <ellipse cx="70" cy="28" rx="12" ry="14" fill="#FFFDF9" stroke="#DFCFBF" stroke-width="2"/>
+                  <ellipse cx="70" cy="29" rx="7" ry="9" fill="#FFCCD2"/>
+                  <!-- Eyes -->
+                  <circle cx="38" cy="52" r="4" fill="#3D242B"/>
+                  <circle cx="62" cy="52" r="4" fill="#3D242B"/>
+                  <circle cx="37" cy="50.5" r="1.3" fill="#FFF"/>
+                  <circle cx="61" cy="50.5" r="1.3" fill="#FFF"/>
+                  <!-- Cheeks -->
+                  <circle cx="28" cy="60" r="7" fill="#FF7B8E" opacity="0.45"/>
+                  <circle cx="72" cy="60" r="7" fill="#FF7B8E" opacity="0.45"/>
+                  <!-- Nose & Smile -->
+                  <ellipse cx="50" cy="57" rx="3" ry="2.2" fill="#D47B88"/>
+                  <path d="M 50 59 L 50 61 M 50 61 Q 45 66 42 62 M 50 61 Q 55 66 58 62" fill="none" stroke="#3D242B" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="teaser-badge">Win is waiting for you ♡</span>
+            </div>
+
+            <!-- Welcome Message -->
+            <h2 class="home-welcome-title" id="home-welcome-msg">
+              Hey Anshika, my love. I know it hurts really bad right now. You don't have to do anything at all. Win is right here with you. ❤️
+            </h2>
+            <p class="home-welcome-sub" id="home-welcome-sub">
+              No responsibilities, no pressure. Made with all my love, specifically and only for my sweet Anshika.
+            </p>
+
+            <!-- Three Primary Action Buttons -->
+            <div class="home-nav-actions">
+              <button class="home-action-btn action-btn-comfort" data-nav-target="comfort">
+                <div class="btn-content-left">
+                  <span class="action-btn-icon">🧸</span>
+                  <div>
+                    <span class="action-btn-title">I need comfort</span>
+                    <span class="action-btn-desc">Cuddles with Win, my sweet words for you, & breathing</span>
+                  </div>
+                </div>
+                <span class="action-btn-arrow">›</span>
+              </button>
+
+              <button class="home-action-btn action-btn-distract" data-nav-target="distractions">
+                <div class="btn-content-left">
+                  <span class="action-btn-icon">🌷</span>
+                  <div>
+                    <span class="action-btn-title">Distract me</span>
+                    <span class="action-btn-desc">Blow dandelions, plant quiet flowers, & send floating hearts</span>
+                  </div>
+                </div>
+                <span class="action-btn-arrow">›</span>
+              </button>
+
+              <button class="home-action-btn action-btn-here" data-nav-target="im-here">
+                <div class="btn-content-left">
+                  <span class="action-btn-icon">💌</span>
+                  <div>
+                    <span class="action-btn-title">Win is here</span>
+                    <span class="action-btn-desc">My poem for you, picture surprises, & a warm virtual hug</span>
+                  </div>
+                </div>
+                <span class="action-btn-arrow">›</span>
+              </button>
+            </div>
+
+            <div class="home-footer-note">
+              <button class="wellbeing-pill-btn" id="btn-home-wellbeing" data-nav-target="wellbeing" onclick="document.getElementById('btn-open-wellbeing').click();">
+                A gentle note about your wellbeing 🤍
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 2. COMFORT SECTION VIEW                     -->
+      <!-- ========================================== -->
+      <section class="tab-view" id="tab-comfort" aria-label="Comfort Section">
+        <div class="section-top-bar">
+          <button class="btn-back-home" data-nav-target="home">
+            <span>‹</span> Back home
+          </button>
+          <h2 class="section-page-title">Gentle Comfort</h2>
+          <div style="width: 78px;"></div>
+        </div>
+
+        <!-- 5.1 Animated Companion -->
+        <div class="glass-card" style="padding-bottom: 20px;">
+          <div id="companion-container"></div>
+        </div>
+
+        <!-- 5.2 Personal Reassurance Messages -->
+        <div class="glass-card reassurance-card">
+          <span class="reassurance-badge">Words of Love</span>
+          <div class="reassurance-card-inner" id="reassurance-card-inner">
+            <blockquote class="reassurance-quote" id="reassurance-display-text">
+              "You don't have to be productive today, okay?"
+            </blockquote>
+          </div>
+          <div class="reassurance-actions">
+            <button class="btn btn-pill btn-primary" id="btn-tell-nice">
+              <span class="btn-icon">♡</span> Tell me something nice
+            </button>
+          </div>
+        </div>
+
+        <!-- 5.3 Guided Breathing Experience -->
+        <div class="glass-card" style="padding: 0; overflow: hidden;">
+          <div id="breathing-container"></div>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 3. DISTRACTIONS SECTION VIEW               -->
+      <!-- ========================================== -->
+      <section class="tab-view" id="tab-distractions" aria-label="Distractions Section">
+        <div class="section-top-bar">
+          <button class="btn-back-home" data-nav-target="home">
+            <span>‹</span> Back home
+          </button>
+          <h2 class="section-page-title">Gentle Distractions</h2>
+          <div style="width: 78px;"></div>
+        </div>
+
+        <!-- Sub-Navigation for the 4 experiences -->
+        <nav class="distractions-subnav" aria-label="Distraction experiences">
+          <button class="distraction-nav-btn active" data-distraction="dandelion">
+            🌾 The Dandelion
+          </button>
+          <button class="distraction-nav-btn" data-distraction="garden">
+            🌸 The Tiny Garden
+          </button>
+          <button class="distraction-nav-btn" data-distraction="hearts">
+            ✨ Floating Hearts
+          </button>
+        </nav>
+
+        <!-- 6.1 The Dandelion Experience -->
+        <div class="distraction-subview active" id="distraction-dandelion">
+          <div class="glass-card dandelion-card">
+            <div class="dandelion-header">
+              <h3 class="dandelion-title">The Dandelion</h3>
+              <p class="dandelion-hint">Tap the flower to scatter its seeds across the breeze.</p>
+            </div>
+            
+            <div class="dandelion-canvas-wrap" id="dandelion-wrap">
+              <canvas id="dandelion-canvas"></canvas>
+            </div>
+
+            <div class="dandelion-controls">
+              <div class="dandelion-btn-row">
+                <button class="btn btn-pill btn-primary" id="btn-dandelion-blow">
+                  <span class="btn-icon">💨</span> Blow seeds
+                </button>
+                <button class="btn btn-pill btn-secondary" id="btn-dandelion-mic" title="Blow into your microphone">
+                  <span class="btn-icon">🎙️</span> Enable gentle blow
+                </button>
+              </div>
+              <span class="mic-status-text" id="mic-status-text">
+                Tapping always works. Mic is only processed locally in your browser.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.2 The Tiny Garden Experience -->
+        <div class="distraction-subview" id="distraction-garden">
+          <div class="glass-card garden-card">
+            <div class="garden-header">
+              <h3 class="garden-title">The Tiny Garden</h3>
+              <p class="garden-sub">Tap anywhere in the meadow to plant quiet flowers.</p>
+            </div>
+
+            <div class="garden-canvas-wrap" id="garden-canvas-wrap">
+              <div class="garden-hills-bg"></div>
+              <div class="garden-soil-area" id="garden-soil-area"></div>
+            </div>
+
+            <div class="garden-controls">
+              <span class="garden-note">Your meadow is saved automatically 🌸</span>
+              <button class="btn btn-soft" id="btn-clear-garden" style="padding: 6px 14px; font-size: 0.82rem;">
+                Clear meadow
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- 6.4 Floating Hearts Experience -->
+        <div class="distraction-subview" id="distraction-hearts">
+          <div class="glass-card floating-hearts-card">
+            <div class="hearts-header">
+              <h3 class="hearts-title">Floating Hearts</h3>
+              <p class="hearts-sub">Tap or drag anywhere to send ripples of warmth into the sky.</p>
+            </div>
+
+            <div class="floating-hearts-wrap" id="floating-hearts-wrap">
+              <canvas id="hearts-canvas"></canvas>
+            </div>
+
+            <div class="hearts-controls">
+              <button class="btn btn-pill btn-primary" id="btn-burst-hearts">
+                <span class="btn-icon">✨</span> Shower of love
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 4. "I'M HERE" SECTION VIEW                 -->
+      <!-- ========================================== -->
+      <section class="tab-view" id="tab-im-here" aria-label="I'm Here Section">
+        <div class="section-top-bar">
+          <button class="btn-back-home" data-nav-target="home">
+            <span>‹</span> Back home
+          </button>
+          <h2 class="section-page-title">Win is Here For Anshika</h2>
+          <div style="width: 78px;"></div>
+        </div>
+
+        <!-- 7.4 Virtual Hug Banner -->
+        <div class="glass-card virtual-hug-banner">
+          <span class="letter-badge">Pocket Warmth</span>
+          <h3 style="font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 6px; color: var(--text-plum-dark);">
+            Need a hug from Win right now?
+          </h3>
+          <p style="font-size: 0.9rem; color: var(--text-plum-muted); margin-bottom: 18px;">
+            Close your eyes, take a gentle breath, and let your jasmine hold you in the warmest embrace.
+          </p>
+          <button class="btn btn-pill btn-primary trigger-virtual-hug">
+            <span class="btn-icon">🧸</span> Hug from Win ♡
+          </button>
+        </div>
+
+        <!-- 7.1 Personal Poem -->
+        <div class="glass-card" style="padding: 0; overflow: hidden;">
+          <div id="love-letter-wrap"></div>
+        </div>
+
+        <!-- 7.2 Random Images For Her ("A Picture Just For You") -->
+        <div class="glass-card random-photo-card">
+          <span class="poem-badge">Little Surprises</span>
+          <h3 class="random-photo-title">Pictures I Picked For You</h3>
+          <p class="random-photo-sub">Whenever you want a smile, tap to see a cute picture I picked out just for you.</p>
+          
+          <div class="random-photo-frame" id="random-photo-frame">
+            <div class="random-photo-placeholder" id="random-photo-placeholder">
+              <span class="placeholder-icon">📷</span>
+              <span>Tap below to reveal a picture ♡</span>
+            </div>
+            <img id="random-photo-img" class="random-photo-img" src="" alt="A photo for you" style="display: none;" />
+          </div>
+
+          <div class="reassurance-actions" style="margin-top: 18px;">
+            <button class="btn btn-pill btn-primary" id="btn-random-photo">
+              <span class="btn-icon">✨</span> Show me a random picture ♡
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Pill Bar -->
+    <nav class="bottom-nav-wrap" aria-label="Main Navigation">
+      <div class="bottom-nav-bar" role="tablist">
+        <button class="nav-pill-item active" data-tab="home" data-nav-target="home" role="tab" aria-selected="true">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-pill-item" data-tab="comfort" data-nav-target="comfort" role="tab" aria-selected="false">
+          <span class="nav-icon">🧸</span>
+          <span class="nav-label">Comfort</span>
+        </button>
+        <button class="nav-pill-item" data-tab="distractions" data-nav-target="distractions" role="tab" aria-selected="false">
+          <span class="nav-icon">🌷</span>
+          <span class="nav-label">Distract</span>
+        </button>
+        <button class="nav-pill-item" data-tab="im-here" data-nav-target="im-here" role="tab" aria-selected="false">
+          <span class="nav-icon">💌</span>
+          <span class="nav-label">Win is Here</span>
+        </button>
+      </div>
+    </nav>
+
+  </div><!-- /.app-container -->
+
+  <!-- ========================================== -->
+  <!-- MODALS                                      -->
+  <!-- ========================================== -->
+
+  <!-- 1. VIRTUAL HUG IMMERSIVE MODAL -->
+  <div class="virtual-hug-modal" id="virtual-hug-modal" aria-hidden="true" role="dialog" aria-label="Virtual hug experience">
+    <div class="virtual-hug-backdrop"></div>
+    <div class="virtual-hug-hearts-wrap" id="virtual-hug-hearts-wrap"></div>
+    
+    <div class="virtual-hug-content">
+      <div class="modal-hug-companion-wrap" id="modal-hug-companion">
+        <svg viewBox="0 0 160 160" width="150" height="150">
+          <ellipse cx="80" cy="90" rx="45" ry="40" fill="#FFFDF9" stroke="#DFCFBF" stroke-width="2.5"/>
+          <ellipse cx="50" cy="50" rx="16" ry="20" fill="#FFFDF9" stroke="#DFCFBF" stroke-width="2"/>
+          <ellipse cx="50" cy="52" rx="10" ry="12" fill="#FFCCD2"/>
+          <ellipse cx="110" cy="50" rx="16" ry="20" fill="#FFFDF9" stroke="#DFCFBF" stroke-width="2"/>
+          <ellipse cx="110" cy="52" rx="10" ry="12" fill="#FFCCD2"/>
+          <!-- Sweet happy eyes -->
+          <path d="M 64 84 Q 72 76 80 84" fill="none" stroke="#3D242B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 80 84 Q 88 76 96 84" fill="none" stroke="#3D242B" stroke-width="3" stroke-linecap="round"/>
+          <!-- Cheeks -->
+          <circle cx="56" cy="95" r="9" fill="#FF7B8E" opacity="0.5"/>
+          <circle cx="104" cy="95" r="9" fill="#FF7B8E" opacity="0.5"/>
+          <!-- Wide Embracing Arms -->
+          <path d="M 38 88 C 15 75 18 115 50 110" fill="#FFFDF9" stroke="#DFCFBF" stroke-width="2.5"/>
+          <path d="M 122 88 C 145 75 142 115 110 110" fill="#FFFDF9" stroke="#DFCFBF" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <h3 class="virtual-hug-title">Holding You Tight</h3>
+      <p class="virtual-hug-msg" id="virtual-hug-msg">
+        Hold on for a little while, okay? Imagine I'm right there with you. ❤️
+      </p>
+
+      <div class="virtual-hug-actions">
+        <button class="btn btn-pill btn-soft" id="btn-repeat-virtual-hug">
+          Hold longer ♡
+        </button>
+        <button class="btn btn-pill btn-primary" id="btn-close-virtual-hug">
+          Thank you ❤️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PERSONALISATION SETTINGS MODAL -->
+  <div class="app-modal" id="personalize-modal" aria-hidden="true" role="dialog" aria-label="Personalize website">
+    <div class="modal-backdrop" onclick="document.getElementById('btn-close-personalize').click();"></div>
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="btn-close-personalize" aria-label="Close settings">✕</button>
+      <h3 class="modal-header-title">Personalize This Sanctuary</h3>
+      <p class="modal-header-desc">
+        Change names or add custom words of love directly. Stored safely in your browser!
+      </p>
+
+      <form id="form-personalize">
+        <div class="form-group">
+          <label class="form-label" for="input-girlfriend-name">Her Name or Nickname</label>
+          <input type="text" class="form-input" id="input-girlfriend-name" placeholder="e.g. My Love, Sweetheart, Maya">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-boyfriend-name">Your Name</label>
+          <input type="text" class="form-input" id="input-boyfriend-name" placeholder="e.g. Liam, Your Boyfriend">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-welcome-message">Home Welcome Message</label>
+          <textarea class="form-textarea" id="input-welcome-message" rows="3" placeholder="Opening greeting on home page..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-custom-reassurance">Add a Sweet Reassurance Message</label>
+          <input type="text" class="form-input" id="input-custom-reassurance" placeholder="e.g. You are my favorite person on earth.">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-letter-title">Love Letter Title</label>
+          <input type="text" class="form-input" id="input-letter-title" placeholder="Title of your letter">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btn-reset-personalize">
+            Reset Defaults
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Save with love ❤️
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. HEALTH & WELLBEING MODAL -->
+  <div class="app-modal" id="wellbeing-modal" aria-hidden="true" role="dialog" aria-label="Wellbeing and Health Note">
+    <div class="modal-backdrop" onclick="document.getElementById('btn-close-wellbeing').click();"></div>
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="btn-close-wellbeing" aria-label="Close wellbeing note">✕</button>
+      <div style="font-size: 2.2rem; margin-bottom: 10px;">🤍</div>
+      <h3 class="modal-header-title">A Gentle Note For You</h3>
+      
+      <p style="font-size: 1.02rem; line-height: 1.65; color: var(--text-plum-dark); margin-bottom: 18px;" id="wellbeing-note-text">
+        If your period pain regularly feels unbearable or stops you from doing everyday things, you deserve help with it. Consider speaking with a healthcare professional about ways to manage it.
+      </p>
+
+      <p style="font-size: 0.88rem; line-height: 1.55; color: var(--text-plum-muted); margin-bottom: 24px;">
+        This little website is made purely for comfort, love, and relaxation. Your body is doing hard work, and asking for medical support or resting without guilt is always valid.
+      </p>
+
+      <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('btn-close-wellbeing').click();">
+        I understand, thank you ♡
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT MODULES                         -->
+  <!-- ========================================== -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/companion.js"></script>
+  <script src="js/breathing.js"></script>
+  <script src="js/dandelion.js"></script>
+  <script src="js/garden.js"></script>
+  <script src="js/hearts.js"></script>
+  <script src="js/letter.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
