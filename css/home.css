@@ -196,6 +196,10 @@
   background: linear-gradient(135deg, #FFFFFF 0%, #FBF7FF 100%);
 }
 
+.action-btn-compliments {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF4F7 100%);
+}
+
 .action-btn-here {
   background: linear-gradient(135deg, #FFFFFF 0%, #FFF9F5 100%);
 }
@@ -222,4 +226,32 @@
 
 .wellbeing-pill-btn:hover {
   color: var(--primary-rose);
+}
+
+@media (max-width: 480px) {
+  .home-hero-card {
+    padding: 24px 18px 22px;
+  }
+
+  .home-welcome-title {
+    font-size: 1.36rem;
+    margin-bottom: 10px;
+  }
+
+  .home-welcome-sub {
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+
+  .home-nav-actions {
+    gap: 11px;
+  }
+
+  .home-action-btn {
+    padding: 13px 16px;
+  }
+
+  .action-btn-icon {
+    font-size: 1.65rem;
+  }
 }

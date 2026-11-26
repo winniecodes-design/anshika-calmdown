@@ -29,12 +29,15 @@ document.addEventListener('DOMContentLoaded', () => {
   let heartsInstance = null;
   let letterInstance = null;
   let galleryInstance = null;
+  let complimentsInstance = null;
 
   // Cache DOM Elements
   const tabViews = document.querySelectorAll('.tab-view');
   const navItems = document.querySelectorAll('.nav-pill-item');
   const distractionViews = document.querySelectorAll('.distraction-subview');
   const distractionNavBtns = document.querySelectorAll('.distraction-nav-btn');
+
+  const VALID_TABS = new Set(['home', 'comfort', 'distractions', 'compliments', 'im-here']);
 
   // Initialize UI text from config
   function applyConfigToUI() {
@@ -64,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- NAVIGATION CONTROLLER ---
   function switchTab(tabId) {
-    if (!tabId) return;
+    if (!tabId || !VALID_TABS.has(tabId)) return;
     state.currentTab = tabId;
 
     // Update active tab views
@@ -100,6 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
       // Comfort tab activated
     } else if (tabId === 'distractions') {
       switchDistraction(state.currentDistraction);
+    } else if (tabId === 'compliments') {
+      if (!complimentsInstance && window.ComplimentsDeck) {
+        complimentsInstance = new ComplimentsDeck('compliments-container');
+      }
     } else if (tabId === 'im-here') {
       if (!letterInstance) {
         letterInstance = new LoveLetter('love-letter-wrap');
@@ -323,6 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.saveComfortConfig(updates);
     applyConfigToUI();
     if (letterInstance) letterInstance.updateContent();
+    if (complimentsInstance) complimentsInstance.renderDeck();
 
     closePersonalizeModal();
     alert("Saved with love! ❤️ Your customized words are now live.");
@@ -333,6 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.resetComfortConfig();
       applyConfigToUI();
       if (letterInstance) letterInstance.updateContent();
+      if (complimentsInstance) complimentsInstance.renderDeck();
       closePersonalizeModal();
       alert("Reset back to defaults!");
     }
@@ -370,9 +379,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const motionBtn = document.getElementById('btn-reduced-motion-toggle');
     if (motionBtn && window.livingBackground) {
+      document.body.classList.toggle('reduced-motion', window.livingBackground.isReducedMotion);
+      motionBtn.classList.toggle('active', window.livingBackground.isReducedMotion);
       motionBtn.addEventListener('click', () => {
         const isReduced = !window.livingBackground.isReducedMotion;
         window.livingBackground.setReducedMotion(isReduced);
+        document.body.classList.toggle('reduced-motion', isReduced);
         motionBtn.classList.toggle('active', isReduced);
         alert(isReduced ? "Soft calm mode enabled (reduced animations)." : "Living animations restored.");
       });
@@ -394,8 +406,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Bottom Nav & Top Nav clicks
     document.querySelectorAll('[data-nav-target]').forEach(el => {
       el.addEventListener('click', (e) => {
-        e.preventDefault();
         const target = el.dataset.navTarget;
+        if (!VALID_TABS.has(target)) return;
+        e.preventDefault();
         switchTab(target);
       });
     });
@@ -464,5 +477,6 @@ document.addEventListener('DOMContentLoaded', () => {
   applyConfigToUI();
   setupHeaderControls();
   bindGlobalEvents();
-  switchTab('home');
+  const initialHash = (window.location.hash || '').replace(/^#/, '');
+  switchTab(VALID_TABS.has(initialHash) ? initialHash : 'home');
 });

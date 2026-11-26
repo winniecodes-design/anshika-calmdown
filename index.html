@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/comfort.css">
   <link rel="stylesheet" href="css/distractions.css">
   <link rel="stylesheet" href="css/im-here.css">
+  <link rel="stylesheet" href="css/compliments.css">
 </head>
 <body>
 
@@ -124,6 +125,17 @@
                 <span class="action-btn-arrow">›</span>
               </button>
 
+              <a href="#compliments" class="home-action-btn action-btn-compliments compliments-route-link" data-nav-target="compliments">
+                <div class="btn-content-left">
+                  <span class="action-btn-icon">💖</span>
+                  <div>
+                    <span class="action-btn-title">Compliments</span>
+                    <span class="action-btn-desc">Swipe your photos &amp; flip each card for what I texted you</span>
+                  </div>
+                </div>
+                <span class="action-btn-arrow">›</span>
+              </a>
+
               <button class="home-action-btn action-btn-here" data-nav-target="im-here">
                 <div class="btn-content-left">
                   <span class="action-btn-icon">💌</span>
@@ -181,6 +193,16 @@
         <!-- 5.3 Guided Breathing Experience -->
         <div class="glass-card" style="padding: 0; overflow: hidden;">
           <div id="breathing-container"></div>
+        </div>
+
+        <!-- Connect to /compliments -->
+        <div class="glass-card compliments-connect-card">
+          <span class="compliments-connect-badge">Sweet Reminders</span>
+          <h3 class="compliments-connect-title">Want to see how pretty you are to me?</h3>
+          <p class="compliments-connect-desc">Swipe through your photos and flip any card to read every compliment I texted you.</p>
+          <a href="#compliments" class="btn btn-pill btn-soft compliments-route-link" data-nav-target="compliments">
+            <span class="btn-icon">💖</span> Open Compliments ›
+          </a>
         </div>
 
       </section>
@@ -280,10 +302,35 @@
             </div>
           </div>
         </div>
+
+        <!-- Connect to /compliments -->
+        <div class="glass-card compliments-connect-card" style="margin-top: 18px;">
+          <span class="compliments-connect-badge">Smile Break</span>
+          <h3 class="compliments-connect-title">Read what I said when you sent your photos</h3>
+          <p class="compliments-connect-desc">Endless random photos to swipe through — tap any one to flip and read my compliments.</p>
+          <a href="#compliments" class="btn btn-pill btn-soft compliments-route-link" data-nav-target="compliments">
+            <span class="btn-icon">💖</span> Go to Compliments ›
+          </a>
+        </div>
       </section>
 
       <!-- ========================================== -->
-      <!-- 4. "I'M HERE" SECTION VIEW                 -->
+      <!-- 4. COMPLIMENTS SWIPE & FLIP SECTION VIEW   -->
+      <!-- ========================================== -->
+      <section class="tab-view" id="tab-compliments" aria-label="Compliments Section">
+        <div class="section-top-bar">
+          <button class="btn-back-home" data-nav-target="home">
+            <span>‹</span> Back home
+          </button>
+          <h2 class="section-page-title">Compliments</h2>
+          <div class="section-top-spacer" style="width: 78px;"></div>
+        </div>
+
+        <div id="compliments-container"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 5. "I'M HERE" SECTION VIEW                 -->
       <!-- ========================================== -->
       <section class="tab-view" id="tab-im-here" aria-label="I'm Here Section">
         <div class="section-top-bar">
@@ -334,6 +381,16 @@
           </div>
         </div>
 
+        <!-- Connect to /compliments -->
+        <div class="glass-card compliments-connect-card">
+          <span class="compliments-connect-badge">All My Words</span>
+          <h3 class="compliments-connect-title">Your Compliments Deck</h3>
+          <p class="compliments-connect-desc">Swipe through all the photos you sent me and flip each card to read my messages on the back.</p>
+          <a href="#compliments" class="btn btn-pill btn-soft compliments-route-link" data-nav-target="compliments">
+            <span class="btn-icon">💖</span> See Compliments ›
+          </a>
+        </div>
+
       </section>
 
     </main>
@@ -353,6 +410,10 @@
           <span class="nav-icon">🌷</span>
           <span class="nav-label">Distract</span>
         </button>
+        <a href="#compliments" class="nav-pill-item compliments-route-link" data-tab="compliments" data-nav-target="compliments" role="tab" aria-selected="false">
+          <span class="nav-icon">💖</span>
+          <span class="nav-label">Compliments</span>
+        </a>
         <button class="nav-pill-item" data-tab="im-here" data-nav-target="im-here" role="tab" aria-selected="false">
           <span class="nav-icon">💌</span>
           <span class="nav-label">Win is Here</span>
@@ -490,6 +551,8 @@
   <script src="js/hearts.js"></script>
   <script src="js/letter.js"></script>
   <script src="js/gallery.js"></script>
+  <script src="js/compliments-data.js"></script>
+  <script src="js/compliments.js"></script>
   <script src="js/app.js"></script>
 
 </body>
